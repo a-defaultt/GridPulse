@@ -1,8 +1,6 @@
-# GridPulse: Out-of-Band (OOB) Threat Intelligence & SecOps Dissemination Engine
+# ![GridPulse — Threat intelligence](assets/oscilloscope.svg)
 
-![Build Status](https://img.shields.io/badge/build-passing-brightgreen) ![Python](https://img.shields.io/badge/python-3.12-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![Docker](https://img.shields.io/badge/docker-ready-blue)
-
-GridPulse is a self-hosted, out-of-band (OOB) threat intelligence aggregation and SecOps dissemination engine designed to solve the "noise" problem in cybersecurity intelligence. It automatically harvests data from community feeds, OSINT feeds, vendor advisories, and Mallory.ai, filters them through a high-fidelity heuristic and AI-powered multi-stage enrichment pipeline, delivers curated daily, weekly, or monthly briefings by email, and keeps a live, deduplicated IOC feed flowing into a shared Google Sheet for analysts to hunt against in real time.
+GridPulse turns community feeds, vendor advisories and reports from Mallory.ai into two outputs. Analysts get a live feed of deduplicated indicators in a shared Google Sheet. The same pipeline sends daily, weekly or monthly email briefings. The self-hosted pipeline ranks and enriches reports before publishing either output.
 
 ---
 
