@@ -35,17 +35,25 @@ def main():
     )
     parser.add_argument('--dry-run', action='store_true',
                         help='Generate but do not send email')
-    parser.add_argument('--test-email', nargs='?', const='ahmed.slaimia@manucurist.com', default=None,
-                        help='Send only to the test recipient; defaults to ahmed.slaimia@manucurist.com')
+    parser.add_argument('--test-email', nargs='?', const='', default=None,
+                        help='Send only to this address; without one, uses TEST_EMAIL_TO from .env')
     parser.add_argument('--log-level', default=os.getenv('LOG_LEVEL', 'INFO'),
                         choices=['DEBUG', 'INFO', 'WARNING', 'ERROR'])
     args = parser.parse_args()
 
     setup_logging(args.log_level)
 
-    # Late import: ensures logging is configured first
+    # Late imports: ensure logging is configured first
+    test_recipient = args.test_email
+    if test_recipient is not None:
+        from src.config import TEST_EMAIL_TO
+        test_recipient = test_recipient.strip() or TEST_EMAIL_TO
+        # An empty recipient would fall through to the full EMAIL_TO list
+        if '@' not in test_recipient:
+            parser.error('--test-email needs an address, or set TEST_EMAIL_TO in .env')
+
     from src.main import run_pipeline
-    run_pipeline(edition=args.edition, dry_run=args.dry_run, test_recipient=args.test_email)
+    run_pipeline(edition=args.edition, dry_run=args.dry_run, test_recipient=test_recipient)
 
 if __name__ == '__main__':
     main()

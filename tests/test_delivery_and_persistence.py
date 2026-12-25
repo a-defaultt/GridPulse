@@ -80,10 +80,10 @@ def test_send_individual_emails_uses_recipient_override(monkeypatch):
 
     email_sender.send_individual_emails(
         {"subject": "Test", "content_html": "<p>x</p>", "content_text": "x"},
-        recipients_override=["ahmed.slaimia@manucurist.com"],
+        recipients_override=["test-recipient@example.com"],
     )
 
-    assert FakeSMTP.sent_to == ["ahmed.slaimia@manucurist.com"]
+    assert FakeSMTP.sent_to == ["test-recipient@example.com"]
 
 
 def test_get_last_sent_date(db_path, monkeypatch):

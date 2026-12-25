@@ -24,6 +24,8 @@ SMTP_USER = os.getenv("SMTP_USER")
 SMTP_PASSWORD = os.getenv("SMTP_PASSWORD")
 EMAIL_FROM = os.getenv("EMAIL_FROM")
 EMAIL_TO = os.getenv("EMAIL_TO", "").split(",")
+# Recipient for `run.py --test-email` when no address is given
+TEST_EMAIL_TO = os.getenv("TEST_EMAIL_TO", "").strip()
 
 # PGP Settings
 GPG_HOME = os.getenv("GPG_HOME", str(Path.home() / ".gnupg"))
